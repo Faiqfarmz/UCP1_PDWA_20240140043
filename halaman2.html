@@ -1,25 +1,45 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Formulir Pendaftaran</title>
+    <!-- Hubungkan ke file CSS -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Hubungkan ke file JS -->
+    <script src="script.js" defer></script>
 </head>
 <body>
-    <h1>SILAHKAN ISI DATA ANDA</h1>
-    <form action="halaman2.html" method="post">
-        <label for="nama">Nama:</label><br>
-        <input type="text" id="nama" name="nama"><br>
-        <label for="email">Email:</label><br>
-        <input type="email" id="email" name="email"><br><br>
-        <label type="text" id="alamat" name="alamat">Alamat:</label><br>
-        <input type="text" id="alamat" name="alamat"><br><br>
-        <label type="tanggal lahir" id="tanggal lahir" name="tanggal lahir">Tanggal Lahir:</label><br>
-        <input type="date" id="tanggal lahir" name="tanggal lahir"><br><br>
+    <div class="container">
+        <h1>Isi Data Anda</h1>
+        <p>Silakan lengkapi formulir di bawah ini untuk bergabung dengan Tech Community.</p>
+        
+        <form id="formPendaftaran">
+            <div class="form-group">
+                <label for="nama">Nama Lengkap</label>
+                <input type="text" id="nama" name="nama" placeholder="Masukkan nama Anda" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Alamat Email</label>
+                <input type="email" id="email" name="email" placeholder="contoh@email.com" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="alamat">Alamat Tinggal</label>
+                <input type="text" id="alamat" name="alamat" placeholder="Masukkan alamat domisili" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="tanggal-lahir">Tanggal Lahir</label>
+                <input type="date" id="tanggal-lahir" name="tanggal-lahir" required>
+            </div>
 
-        <input type="submit" value="submit"><br>
-        <br>
-        <button type="button" class="btn btn-outline-primary" onclick="window.location.href='index.html'">Back to Home</button>
-    
+            <div class="btn-group">
+                <button type="submit" class="btn btn-primary">Submit Data</button>
+                <button type="button" id="btnBackHome" class="btn btn-outline">Kembali ke Beranda</button>
+            </div>
+        </form>
+    </div>
 </body>
 </html>
