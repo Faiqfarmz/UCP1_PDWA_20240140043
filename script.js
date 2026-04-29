@@ -15,6 +15,24 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    const memberTableBody = document.getElementById('memberTableBody');
+    if (memberTableBody) {
+        let members = JSON.parse(localStorage.getItem('techCommunityMembers')) || [];
+        if (members.length === 0) {
+            memberTableBody.innerHTML = '<tr><td colspan="3" style="text-align: center;">Belum ada data pendaftar.</td></tr>';
+        } else {
+            members.forEach((member, index) => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${member.nama}</td>
+                    <td>${member.waktu}</td>
+                `;
+                memberTableBody.appendChild(tr);
+            });
+        }
+    }
+
     // --- Halaman 2 (Form) ---
     const formPendaftaran = document.getElementById('formPendaftaran');
     if (formPendaftaran) {
@@ -29,6 +47,14 @@ document.addEventListener('DOMContentLoaded', () => {
                 alert('Tolong isi nama Anda terlebih dahulu!');
                 return;
             }
+
+            // Simpan ke localStorage
+            let members = JSON.parse(localStorage.getItem('techCommunityMembers')) || [];
+            members.push({
+                nama: nama,
+                waktu: new Date().toLocaleString('id-ID')
+            });
+            localStorage.setItem('techCommunityMembers', JSON.stringify(members));
 
             // Simulasi sukses dan pindah halaman
             alert(`Pendaftaran atas nama ${nama} berhasil disubmit!`);
